@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaloriya Hisobi - Oddiy Versiya</title>
+    <link rel="stylesheet" href="CSS/k-hisobi.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kaloriya Hisobi Dasturi</h1>
+            <p class="description">Ovqat turini tanlang va porsiya hajmini belgilang - kaloriyalar avtomatik hisoblanadi!</p>
+        </header>
+        
+        <div class="app-container">
+            <div class="input-section">
+                <h2 class="section-title">Ovqat Ma'lumotlari</h2>
+                
+                <div class="form-group">
+                    <label for="food-type">Ovqat Turi</label>
+                    <select id="food-type">
+                        <option value="">Tanlang...</option>
+                        <option value="osh">Osh (Palov)</option>
+                        <option value="sho'rva">Sho'rva</option>
+                        <option value="manti">Manti</option>
+                        <option value="somsa">Somsa</option>
+                        <option value="shashlik">Shashlik</option>
+                        <option value="kabob">Kabob</option>
+                        <option value="non">Non</option>
+                        <option value="tuxum">Tuxum (qovurilgan)</option>
+                        <option value="salat">Sabzavot salati</option>
+                        <option value="shirinlik">Shirinlik (halva, qandolat)</option>
+                        <option value="meva">Meva (olma, banan, uzum)</option>
+                        <option value="suv">Ichimlik (choy, kofe, sharbat)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="portion-size">Porsiya Hajmi</label>
+                    <div class="portion-controls">
+                        <button class="portion-btn" id="portion-minus">-</button>
+                        <input type="number" id="portion-size" value="1" min="0.5" max="5" step="0.5">
+                        <button class="portion-btn" id="portion-plus">+</button>
+                        <span class="portion-unit" id="portion-unit">porsiya</span>
+                    </div>
+                    <div class="portion-examples">
+                        <small>1 porsiya = odatdagi restoran porsiyasi</small>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="meal-time">Ovqatlanish Vaqti</label>
+                    <select id="meal-time">
+                        <option value="breakfast">Nonushta</option>
+                        <option value="lunch">Tushlik</option>
+                        <option value="dinner">Kechki ovqat</option>
+                        <option value="snack">Qo'shimcha ovqat</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="custom-food-name">Yoki ovqat nomini o'zingiz kiriting (ixtiyoriy)</label>
+                    <input type="text" id="custom-food-name" placeholder="Masalan: Go'shtli qovurdoq">
+                </div>
+                
+                <button class="btn" id="add-meal-btn">Ovqatni Qo'shish</button>
+                <button class="btn btn-reset" id="clear-today-btn">Bugungi Ovqatlarni Tozalash</button>
+            </div>
+            
+            <div class="result-section">
+                <h2 class="section-title">Bugungi Hisobot</h2>
+                
+                <div class="daily-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Jami Kaloriya:</span>
+                        <span class="summary-value" id="daily-total">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Ovqatlar Soni:</span>
+                        <span class="summary-value" id="meal-count">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Qolgan Kaloriya:</span>
+                        <span class="summary-value" id="remaining-calories">2000</span>
+                    </div>
+                </div>
+                
+                <div class="calorie-goal">
+                    <div class="goal-header">
+                        <h3>Kunlik Maqsad</h3>
+                        <button class="btn-small" id="edit-goal-btn">O'zgartirish</button>
+                    </div>
+                    
+                    <div id="goal-display">
+                        <div class="goal-value">2000 kaloriya</div>
+                        <div class="progress-container">
+                            <div class="progress-bar-bg">
+                                <div id="progress-bar" class="progress-bar"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span id="progress-text">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="goal-edit" style="display: none;">
+                        <input type="number" id="new-goal" value="2000" min="500" max="5000" step="100">
+                        <button class="btn-small" id="save-goal-btn">Saqlash</button>
+                        <button class="btn-small btn-cancel" id="cancel-goal-btn">Bekor qilish</button>
+                    </div>
+                </div>
+                
+                <div class="meal-list" id="today-meals">
+                    <h3>Bugungi Ovqatlar</h3>
+                    <div id="meals-container">
+                        <p class="empty-message">Hali ovqat qo'shilmagan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="history-section">
+            <h2 class="section-title">Ovqatlar Katalogi</h2>
+            <div class="food-catalog">
+                <div class="food-category">
+                    <h4>Asosiy Ovqatlar</h4>
+                    <div class="food-items">
+                        <div class="food-item" data-food="osh" data-calories="450">
+                            <div class="food-name">Osh (Palov)</div>
+                            <div class="food-calories">~450 kal/porsiya</div>
+                        </div>
+                        <div class="food-item" data-food="sho'rva" data-calories="300">
+                            <div class="food-name">Sho'rva</div>
+                            <div class="food-calories">~300 kal/porsiya</div>
+                        </div>
+                        <div class="food-item" data-food="manti" data-calories="350">
+                            <div class="food-name">Manti</div>
+                            <div class="food-calories">~350 kal/porsiya</div>
+                        </div>
+                        <div class="food-item" data-food="somsa" data-calories="250">
+                            <div class="food-name">Somsa (1 dona)</div>
+                            <div class="food-calories">~250 kal/dona</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-category">
+                    <h4>Go'shtli Ovqatlar</h4>
+                    <div class="food-items">
+                        <div class="food-item" data-food="shashlik" data-calories="200">
+                            <div class="food-name">Shashlik (1 dona)</div>
+                            <div class="food-calories">~200 kal/dona</div>
+                        </div>
+                        <div class="food-item" data-food="kabob" data-calories="180">
+                            <div class="food-name">Kabob (1 dona)</div>
+                            <div class="food-calories">~180 kal/dona</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-category">
+                    <h4>Nonushtalik va Qo'shimchalar</h4>
+                    <div class="food-items">
+                        <div class="food-item" data-food="non" data-calories="250">
+                            <div class="food-name">Non (1 dona)</div>
+                            <div class="food-calories">~250 kal/dona</div>
+                        </div>
+                        <div class="food-item" data-food="tuxum" data-calories="90">
+                            <div class="food-name">Tuxum (1 dona)</div>
+                            <div class="food-calories">~90 kal/dona</div>
+                        </div>
+                        <div class="food-item" data-food="salat" data-calories="50">
+                            <div class="food-name">Sabzavot salati</div>
+                            <div class="food-calories">~50 kal/porsiya</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tips-section">
+            <h2 class="section-title">Foydali Maslahatlar</h2>
+            <div class="tips">
+                <div class="tip">
+                    <h4>🕒 Muntazam Ovqatlaning</h4>
+                    <p>Kuniga 3-4 marta ovqatlaning, lekin kichik porsiyalarda</p>
+                </div>
+                <div class="tip">
+                    <h4>💧 Ko'p Suv Iching</h4>
+                    <p>Kuniga 8-10 stakan suv ichish sog'lom ovqatlanishning muhim qismi</p>
+                </div>
+                <div class="tip">
+                    <h4>🥗 Sabzavotlar Bilan Ovqatlaning</h4>
+                    <p>Har bir ovqatga sabzavot qo'shish to'yinganlik hissini oshiradi</p>
+                </div>
+                <div class="tip">
+                    <h4>⚖️ Porsiyalarga E'tibor Bering</h4>
+                    <p>Ovqatning sifati bilan birga miqdori ham muhim</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p> 2025 Sog'lom ovqatlanish - sog'lom hayot</p>
+            </footer>
+    </div>
+
+    <script src="Java Script/k-hisobi.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sog'lom Ovqatlanish - Bosh Sahifa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Yashirin menyu -->
+    <div class="hidden-menu" id="hiddenMenu">
+        <div class="menu-header">
+            <h2><i class="fas fa-utensils"></i> Menyu</h2>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="menu-items">
+            <div class="menu-item" id="boshSahifa">
+                <i class="fas fa-home"></i>
+                <span>Bosh sahifa</span>
+            </div>
+            <div class="menu-item active" id="aiCamera">
+                <a href="camera.html">
+                    <i class="fas fa-camera"></i>
+                    <span>AI Camera</span>
+                </a>
+            </div>
+            <div class="menu-item" id="kaloriya">
+                <a href="k-hisobi.html">
+                <i class="fas fa-calculator"></i>
+                <span>Kaloriya hisobi</span>
+            </a>
+            </div>
+            <div class="menu-item" id="ovqatlanish">
+                <a href="ovqatlanish-rejasi.html">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Ovqatlanish rejasi</span>
+            </a>
+            </div>
+            <div class="menu-item" id="retseptlar">
+                <a href="retseptlar.html">
+                <i class="fas fa-book-open"></i>
+                <span>Retseptlar</span>
+            </a>
+            </div>
+            <div class="menu-item" id="bizBilanBoglaning">
+                <i class="fas fa-phone-alt"></i>
+                <span>Biz bilan bog'laning</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Aloqa modali -->
+    <div class="contact-modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-phone-alt"></i> Biz bilan bog'laning</h2>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Telefon raqam</h3>
+                            <p>+998 95 821 27 04</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email manzil</h3>
+                            <p>info@soglomovqatlanish.uz</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Manzil</h3>
+                            <p>Sirdaryo viloyati, Guliston shahar</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Ish vaqti</h3>
+                            <p>Dushanba - Juma: 9:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form">
+                    <h3>Xabar yuborish</h3>
+                    <div class="form-group">
+                        <input type="text" placeholder="Ismingiz" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email manzilingiz" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Telefon raqamingiz">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Xabaringiz..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Xabarni yuborish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Menyu ochish tugmasi -->
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Asosiy kontent -->
+    <div class="container">
+        <header>
+            <h1>Sog'lom Ovqatlanish</h1>
+            <p class="tagline">Sog'lig'ingizni yaxshilash uchun to'g'ri ovqatlanishning sirlari</p>
+            
+            <!-- Bosh sahifa navigatsiyasi -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#sog-lom-tamoyil" class="nav-link active"><i class="fas fa-apple-alt"></i> Sog'lom Tamoyillar</a></li>
+                    <li><a href="#ovqat-balansi" class="nav-link"><i class="fas fa-balance-scale"></i> Ovqat Balansi</a></li>
+                    <li><a href="#suv-ahamiyati" class="nav-link"><i class="fas fa-tint"></i> Suv Ahamiyati</a></li>
+                    <li><a href="#faol-hayot" class="nav-link"><i class="fas fa-running"></i> Faol Hayot</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+
+        <!-- 1- bolim -->
+        <section class="content-grid" id="section1">
+            </section
+        
+        <section class="statistics">
+            <h2>Sog'lom Ovqatlanish Statistikasi</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">Sog'lom ovqatlanish yordamida yurak kasalliklari xavfi kamayadi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Meva-sabzavotni ko'p iste'mol qiluvchilarda saraton xavfi kamayadi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">60%</div>
+                    <div class="stat-label">To'g'ri ovqatlanish bilan vaznni boshqarish osonlashadi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Balanslangan ovqatlanish energiya darajasini oshiradi</div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- 2-bolim -->
+        <section class="content-grid" id="section2">
+        </section>
+        
+        <!-- Qo'shimcha ma'lumotlar bo'limi -->
+        <section class="quick-tips">
+            <h2><i class="fas fa-lightbulb"></i> Tezkor Maslahatlar</h2>
+            <div class="tips-grid">
+                <div class="tip">
+                    <i class="fas fa-carrot"></i>
+                    <h3>Sabzavotlar</h3>
+                    <p>Har bir ovqatda sabzavot bo'lishi kerak. Eng foydalisi - yashil bargli sabzavotlar.</p>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-ban"></i>
+                    <h3>Cheklashlar</h3>
+                    <p>Shakar, tuz va qayta ishlangan ovqatlarni cheklang.</p>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-utensil-spoon"></i>
+                    <h3>Portsiya</h3>
+                    <p>Kichik idishlardan foydalaning, portsiyalarni kuzatib boring.</p>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-bed"></i>
+                    <h3>Uyqu</h3>
+                    <p>Yaxshi uyqu ovqatlanish rejasining muhim qismidir.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <h2>Sog'lom Hayot Sog'lom Ovqatlanishdan Boshlanadi</h2>
+            <p>Har kuni to'g'ri ovqatlanish orqali sog'lig'ingizni yaxshilang va energiyangizni oshiring.</p>
+            <div class="footer-links">
+                <a href="#sog-lom-tamoyil">Sog'lom Tamoyillar</a>
+                <a href="#ovqat-balansi">Ovqat Balansi</a>
+                <a href="#suv-ahamiyati">Suv Ahamiyati</a>
+                <a href="#faol-hayot">Faol Hayot</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">© 2025 Sog'lom Ovqatlanish. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+    
+    <script src="Java Script/script.js"></script>
+    <script src="./baza.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ovqatlanish Rejasi</title>
+    <link rel="stylesheet" href="CSS/ovqatlanish-rejasi.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ovqatlanish Rejasi</h1>
+            <p class="subtitle">Sog'lom ovqatlanish uchun kunlik rejangizni yarating va kuzating</p>
+        </header>
+        
+        <div class="main-content">
+            <section class="meal-plan-section">
+                <h2>Kunlik Ovqatlanish Rejasi</h2>
+                
+                <div class="day-selector">
+                    <button class="day-btn active" data-day="dushanba">Dushanba</button>
+                    <button class="day-btn" data-day="seshanba">Seshanba</button>
+                    <button class="day-btn" data-day="chorshanba">Chorshanba</button>
+                    <button class="day-btn" data-day="payshanba">Payshanba</button>
+                    <button class="day-btn" data-day="juma">Juma</button>
+                    <button class="day-btn" data-day="shanba">Shanba</button>
+                    <button class="day-btn" data-day="yakshanba">Yakshanba</button>
+                </div>
+                
+                <div class="meal-time">
+                    <h3>Nonushta <span class="meal-time-label">08:00 - 09:00</span></h3>
+                    <div id="nonushta-meals">
+                        <!-- Nonushta uchun ovqatlar shu yerga yuklanadi -->
+                    </div>
+                </div>
+                
+                <div class="meal-time">
+                    <h3>Tushlik <span class="meal-time-label">13:00 - 14:00</span></h3>
+                    <div id="tushlik-meals">
+                        <!-- Tushlik uchun ovqatlar shu yerga yuklanadi -->
+                    </div>
+                </div>
+                
+                <div class="meal-time">
+                    <h3>Kechki ovqat <span class="meal-time-label">19:00 - 20:00</span></h3>
+                    <div id="kechki-ovqat-meals">
+                        <!-- Kechki ovqat uchun ovqatlar shu yerga yuklanadi -->
+                    </div>
+                </div>
+                
+                <div class="meal-time">
+                    <h3>Qo'shimcha <span class="meal-time-label">Kun davomida</span></h3>
+                    <div id="qoshimcha-meals">
+                        <!-- Qo'shimcha ovqatlar shu yerga yuklanadi -->
+                    </div>
+                </div>
+            </section>
+            
+            <section class="add-meal-section">
+                <h2>Yangi Ovqat Qo'shish</h2>
+                
+                <form id="add-meal-form">
+                    <div class="form-group">
+                        <label for="meal-name">Ovqat nomi</label>
+                        <input type="text" id="meal-name" placeholder="Misol: Tuxum va non" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="meal-time">Ovqat vaqti</label>
+                        <select id="meal-time" required>
+                            <option value="">Tanlang</option>
+                            <option value="nonushta">Nonushta</option>
+                            <option value="tushlik">Tushlik</option>
+                            <option value="kechki-ovqat">Kechki ovqat</option>
+                            <option value="qoshimcha">Qo'shimcha</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="meal-calories">Kaloriya (kkal)</label>
+                        <input type="number" id="meal-calories" placeholder="Misol: 350" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="meal-desc">Tavsif (ixtiyoriy)</label>
+                        <textarea id="meal-desc" placeholder="Ovqat tarkibi, retsepti yoki qo'shimcha ma'lumotlar"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="meal-day">Kun</label>
+                        <select id="meal-day" required>
+                            <option value="dushanba">Dushanba</option>
+                            <option value="seshanba">Seshanba</option>
+                            <option value="chorshanba">Chorshanba</option>
+                            <option value="payshanba">Payshanba</option>
+                            <option value="juma">Juma</option>
+                            <option value="shanba">Shanba</option>
+                            <option value="yakshanba">Yakshanba</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">Ovqatni qo'shish</button>
+                </form>
+            </section>
+            
+            <section class="nutrition-summary">
+                <h2>Kaloriya hisobi</h2>
+                <div class="nutrition-cards">
+                    <div class="nutrition-card">
+                        <div class="nutrition-label">Bugun uchun jami</div>
+                        <div class="nutrition-value" id="total-calories">0</div>
+                        <div class="nutrition-label">kaloriya</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-label">Nonushta</div>
+                        <div class="nutrition-value" id="breakfast-calories">0</div>
+                        <div class="nutrition-label">kaloriya</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-label">Tushlik</div>
+                        <div class="nutrition-value" id="lunch-calories">0</div>
+                        <div class="nutrition-label">kaloriya</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-label">Kechki ovqat</div>
+                        <div class="nutrition-value" id="dinner-calories">0</div>
+                        <div class="nutrition-label">kaloriya</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>2025 Sog'lom turmush tarzi uchun yordamchi vositasi</p>
+        </footer>
+    </div>
+
+    <script src="Java Script/ovqatlanish-rejasi.js"></script>
+</body>
+</html>

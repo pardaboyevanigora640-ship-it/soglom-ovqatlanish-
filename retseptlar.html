@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dieta Retseptlari - Sog'lom Ovqatlanish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/retseptlar.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-leaf"></i> Dieta Retseptlari</h1>
+            <p class="subtitle">Sog'lom ovqatlanish, kam kaloriyali taomlar, salatlar va ichimliklar</p>
+        </header>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="total-recipes">8</div>
+                <div class="stat-label">Retseptlar</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="avg-calories">280</div>
+                <div class="stat-label">O'rtacha kaloriya</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="avg-time">25</div>
+                <div class="stat-label">O'rtacha vaqt (daq)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="low-cal-recipes">5</div>
+                <div class="stat-label">Kam kaloriyali</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="search-group">
+                <label for="search"><i class="fas fa-search"></i> Qidirish</label>
+                <input type="text" id="search" placeholder="Retsept nomini yozing...">
+            </div>
+            
+            <div class="filter-group">
+                <label for="category"><i class="fas fa-filter"></i> Toifa</label>
+                <select id="category">
+                    <option value="all">Barcha toifalar</option>
+                    <option value="salat">Salat</option>
+                    <option value="ichimlik">Ichimlik</option>
+                    <option value="nonushta">Nonushta</option>
+                    <option value="asosiy">Asosiy taom</option>
+                    <option value="shirinlik">Shirinlik</option>
+                </select>
+            </div>
+            
+            <div class="calorie-group">
+                <label for="calorie-slider"><i class="fas fa-fire"></i> Maks. kaloriya: <span id="calorie-display">400</span> kcal</label>
+                <input type="range" id="calorie-slider" min="50" max="800" value="400" class="calorie-slider">
+            </div>
+            
+            <div class="sort-group">
+                <label for="sort"><i class="fas fa-sort-amount-down"></i> Tartiblash</label>
+                <select id="sort">
+                    <option value="default">Standart</option>
+                    <option value="calorie-low">Kam kaloriyali</option>
+                    <option value="calorie-high">Ko'p kaloriyali</option>
+                    <option value="time">Qisqa vaqtli</option>
+                    <option value="name">Alifbo bo'yicha</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="recipes-container" id="recipes-container">
+            <!-- Retseptlar JavaScript orqali yuklanadi -->
+        </div>
+        
+        <footer>
+            <p>© 2025 Sog'lom turmush tarzi uchun.</p>
+            <p>Barcha retseptlar kaloriya hisobi va sog'lom ingredientlar asosida tuzilgan</p>
+        </footer>
+    </div>
+    
+    <!-- Retsept ko'rish modali -->
+    <div class="modal" id="recipeModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="data/recipes.js"></script>
+    <script src="Java Script/retseptlar.js"></script>
+</body>
+</html>

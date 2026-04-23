@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Boshqaruv</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #2ecc71; --secondary: #3498db; --dark: #2c3e50; }
+        body { font-family: 'Poppins', sans-serif; background: #f0f2f5; padding: 20px; }
+        .admin-box { max-width: 800px; margin: 0 auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: var(--dark); border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group.full { grid-column: span 2; }
+        
+        label { display: block; margin-bottom: 7px; font-weight: 600; color: #555; }
+        input, textarea, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; outline: none; transition: 0.3s; }
+        input:focus, select:focus { border-color: var(--primary); }
+        
+        .btn-submit { grid-column: span 2; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        .btn-submit:hover { background: #27ae60; transform: translateY(-2px); }
+
+        /* Admin ro'yxat qismi */
+        .post-manager { margin-top: 40px; }
+        .section-title { background: #eee; padding: 10px; border-radius: 5px; margin-top: 20px; font-weight: bold; }
+        .admin-item { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid #eee; padding: 10px 15px; margin-top: 10px; border-radius: 8px; }
+        .admin-item img { width: 50px; height: 50px; border-radius: 5px; object-fit: cover; }
+        .admin-item-info { flex: 1; margin-left: 15px; }
+        .btn-delete { color: #e74c3c; border: none; background: none; cursor: pointer; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="admin-box">
+    <h2><i class="fas fa-tools"></i> Saytni Boshqarish</h2>
+    
+    <form id="adminForm">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Qaysi bo'limga qo'shilsin?</label>
+                <select id="postSection">
+                    <option value="1">1-bo'lim (Yuqori)</option>
+                    <option value="2">2-bo'lim (Pastki)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Sarlavha</label>
+                <input type="text" id="postTitle" placeholder="Masalan: Sog'lom turmush" required>
+            </div>
+           
+            <div class="form-group">
+                <label>Rasm yuklash</label>
+                <input type="file" id="postFile" accept="image/*">
+            </div>
+            <div class="form-group full">
+                <label>Highlight (Yashil kichik matn)</label>
+                <input type="text" id="postHighlight" placeholder="Masalan: Kuniga 8 stakan suv iching">
+            </div>
+            <div class="form-group full">
+                <label>Asosiy matn</label>
+                <textarea id="postDesc" rows="3" placeholder="Ma'lumot haqida batafsil..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Ma'lumotni saqlash</button>
+        </div>
+    </form>
+
+    <div class="post-manager">
+        <h3><i class="fas fa-list"></i> Qo'shilgan ma'lumotlar</h3>
+        
+        <div class="section-title">1-bo'limdagilar</div>
+        <div id="listSection1"></div>
+        
+        <div class="section-title">2-bo'limdagilar</div>
+        <div id="listSection2"></div>
+    </div>
+</div>
+
+<script src="./baza.js"></script>
+</body>
+</html>
